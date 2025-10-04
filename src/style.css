@@ -1,0 +1,314 @@
+body {
+    background-color: #fce4ec; /* Nền màu hồng nhạt */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    overflow-y: scroll;
+    position: relative; /* Quan trọng cho việc định vị overlay */
+}
+
+/* Lớp ẩn (dùng cho JavaScript) - Đảm bảo phần chào mừng ẩn đi */
+.hidden {
+    display: none !important;
+}
+
+/* ------------------------------------------------ */
+/* CSS CHO PHẦN NHẬP CODE */
+/* ------------------------------------------------ */
+
+.container {
+    /* Đảm bảo hộp nhập liệu ở giữa trang */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.card {
+    background-color: #ffffff;
+    padding: 40px 60px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    /* Đã loại bỏ: transform: rotate(-3deg); */
+}
+
+/* ... (Các CSS khác cho text, input, button giữ nguyên) ... */
+
+.secret-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2em;
+    color: #e57373;
+    margin-bottom: 25px;
+}
+
+#secretCode {
+    width: 100%;
+    padding: 10px 15px;
+    font-size: 1.5em;
+    border: 3px solid #e57373;
+    border-radius: 5px;
+    text-align: center;
+    outline: none;
+    color: #e57373;
+    letter-spacing: 5px;
+}
+
+.enter-btn {
+    background-color: #e91e63;
+    color: white;
+    padding: 10px 40px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-top: 15px;
+}
+
+.error-text {
+    font-family: 'Dancing Script', cursive;
+
+    color: red;
+
+    font-size: 2em;
+    margin-top: 10px;
+    min-height: 20px;
+}
+
+/* ------------------------------------------------ */
+/* CSS CHO PHẦN CHÀO MỪNG */
+/* ------------------------------------------------ */
+
+/* Điều chỉnh để phần chào mừng nằm dưới hộp card */
+#welcome-section {
+    text-align: center;
+    margin-top: 50px; /* Tạo khoảng cách với hộp nhập liệu */
+    animation: fade-in 1.5s ease-out forwards; /* Hiệu ứng xuất hiện */
+}
+
+.welcome-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5em;
+    color: #e91e63;
+    text-shadow: 2px 2px 5px rgba(233, 30, 99, 0.3);
+    margin-bottom: 30px;
+
+}
+
+
+/* Keyframes cho hiệu ứng mờ dần hiện ra */
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+/* Khi trang chủ hiện ra, ta cần căn chỉnh nội dung từ trên xuống */
+.container:has(#home-page:not(.hidden)) {
+    /* Đảm bảo nội dung trang chủ được căn chỉnh từ trên xuống */
+    align-items: flex-start;
+    padding-top: 30px; /* Thêm padding trên để menu không bị sát mép */
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* ------------------------------------------------ */
+/* CSS CHO PHẦN CHÀO MỪNG (Cập nhật để căn giữa tuyệt đối khi hiện ra) */
+/* ------------------------------------------------ */
+/* Khi welcome-section là phần tử duy nhất, hãy căn giữa nó */
+.welcome-screen { /* Thêm class này vào div#welcome-section trong HTML */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0; /* Bỏ margin-top: 50px */
+}
+
+/* Biểu tượng Nút Play (Tạo bằng CSS đơn giản) */
+
+
+/* ------------------------------------------------ */
+/* CSS CHO TRANG CHỦ ĐẦY ĐỦ (#home-page) */
+/* ------------------------------------------------ */
+
+#home-page {
+    width: 100%;
+    animation: fade-in 1s ease-out 0.2s forwards;
+    align-items: flex-start;
+
+}
+
+/* Menu Điều Hướng (cute-navbar) */
+.cute-navbar {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.nav-btn {
+    background-color: #ffffff;
+    color: #e91e63;
+    padding: 8px 18px;
+    border: 2px solid #f8bbd0; /* Viền hồng nhạt */
+    border-radius: 30px; /* Bo tròn như viên thuốc */
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.nav-btn:hover {
+    background-color: #fff0f5;
+    transform: translateY(-2px);
+}
+
+.active-btn {
+    background-color: #e91e63;
+    color: white;
+    border-color: #e91e63;
+    box-shadow: 0 4px 8px rgba(233, 30, 99, 0.4);
+}
+
+.active-btn .heart-icon {
+    color: white;
+}
+
+/* Icon trong nút */
+.heart-icon, .music-icon, .notes-icon, .gift-icon {
+    margin-right: 5px;
+}
+
+/* Tiêu đề "My Dearest" */
+.main-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 1.8em;
+    color: #c2185b;
+    text-align: left;
+    margin: 0 0 15px 0;
+    padding-left: 0;
+    border-bottom: 1px dashed #f8bbd0; /* Đường gạch dưới nét đứt */
+    padding-bottom: 8px; /* Khoảng cách từ chữ đến đường gạch */
+
+    width: 100%;
+}
+
+.letter-box {
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1); /* Bóng đổ mềm mại */
+    width: 100%;
+    margin-bottom: 30px; /* Khoảng cách giữa các khung nội dung */
+    overflow: hidden; /* Quan trọng để border-radius hoạt động */
+}
+
+.letter-header {
+    background-color: #fffafa; /* Màu nền rất nhạt cho header */
+    border-bottom: 1px dashed #f8bbd0; /* Đường nét đứt */
+    padding: 15px 25px; /* Padding cho header */
+    display: flex; /* Để tiêu đề và các phần tử khác (nếu có) căn chỉnh */
+    align-items: center;
+}
+
+/* Tiêu đề thư (A Letter For You, khi em mất ngủ) */
+.letter-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2em;
+    color: #e57373; /* Màu chữ hồng đỏ */
+    margin: 0; /* Loại bỏ margin mặc định */
+}
+
+/* Tiêu đề phụ (Hãy mở ra vào 1 ngày bất kì) */
+.main-title-2 {
+    font-family: 'Dancing Script', cursive; /* Giữ font viết tay */
+    font-size: 1.8em; /* Nhỏ hơn letter-title một chút */
+    color: #e91e63; /* Màu hồng đậm */
+    margin: 0;
+    font-weight: 700;
+}
+
+/* ------------------------------------------------ */
+/* NỘI DUNG THƯ VÀ NỘI DUNG CLICKABLE (.letter-body) */
+/* ------------------------------------------------ */
+
+.letter-body {
+    padding: 25px; /* Padding mặc định cho nội dung thư */
+    font-size: 1.5em;
+    line-height: 1.7;
+    color: #4a4a4a; /* Màu chữ xám đậm */
+    font-family: "Times New Roman";
+}
+
+.letter-body p {
+    margin-bottom: 1em; /* Khoảng cách giữa các đoạn */
+}
+
+.toggle-content {
+    padding: 20px 25px !important; /* Padding vừa đủ, loại bỏ border và background của .letter-body */
+    border: none !important;
+    background: none !important;
+}
+
+.toggle-content p {
+    margin: 0; /* Đảm bảo không có margin thừa nếu chỉ có một đoạn */
+}
+/* ------------------------------------------------ */
+/* Keyframes (Giữ nguyên) */
+/* ------------------------------------------------ */
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.main-title-2 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 1.8em;
+    color: #c2185b;
+    text-align: left;
+    margin: 0 0 15px 0;
+    padding-left: 0;
+    width: 100%;
+}
+
+/* Phần tiêu đề có thể nhấp (khi em mất ngủ) */
+clickable-title {
+    background-color: #fffafa;
+    border-bottom: 1px dashed #f8bbd0;
+    padding: 15px 25px; /* Giữ padding trên/dưới là 15px, padding trái/phải là 25px */
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    /* BỔ SUNG: Đẩy tiêu đề vào 10px so với mép trái */
+    padding-left: 35px; /* Tăng padding trái từ 25px lên 35px */
+}
+
+.clickable-title:hover {
+    background-color: #fce4ec;
+}
+
+/* Tiêu đề riêng (khi em mất ngủ) */
+.clickable-title .letter-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2em;
+    color: #e57373;
+    margin: 0;
+    /* Không cần thêm margin hay padding ở đây, chỉ cần điều chỉnh ở lớp cha (.clickable-title) */
+}
+
+/* ------------------------------------------------ */
+/* Đảm bảo nội dung khi hiện ra cũng bị thụt vào tương ứng */
+/* ------------------------------------------------ */
+.toggle-content {
+    /* Đã được đặt padding: 20px 25px !important; trước đó */
+    /* Cập nhật padding để nó thụt vào tương ứng với tiêu đề (35px) */
+    padding: 20px 25px 20px 35px !important; /* Thụt lề trái 35px */
+    border: none !important;
+    background: none !important;
+}

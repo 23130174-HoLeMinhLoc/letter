@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Title</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="container">
+    <div id="login-section" class="card">
+        <p class="secret-text">Enter the secret code</p>
+        <div class="input-group">
+            <input type="password" id="secretCode" name="secretCode" placeholder="********">
+        </div>
+        <button class="enter-btn" onclick="checkCode()">Enter</button>
+        <p id="error-message" class="error-text"></p>
+    </div>
+
+    <div id="welcome-section" class="hidden welcome-screen">
+        <p class="welcome-text">Welcome my love, enjoy your stay</p>
+
+    </div>
+
+    <div id="home-page" class="hidden main-content-layout">
+        <nav class="cute-navbar">
+            <button class="nav-btn active-btn">
+                <span class="heart-icon">❤️</span> Love Letter
+            </button>
+
+        </nav>
+
+        <main class="main-body-content">
+
+            <div class="letter-box">
+                <div class="letter-header">
+                    <p class="main-title-2">Hãy mở ra vào 1 ngày bất kì</p>
+                </div>
+
+                <div class="clickable-title toggle-trigger" data-target="insomnia-text">
+                    <p class="letter-title"> khi em mất ngủ</p>
+                </div>
+
+                <div id="insomnia-text" class="letter-body hidden">
+                    <p>
+                        Ngốc kia sao lại chưa ngủ, lại nghĩ tùm lum tùm la phải không, đừng nghĩ
+                        gì nữa mọi chuyện rồi sẽ ổn thôi. nên Híu mụp ngủ đi trễ ròi, ngủ để mai còn
+                        sức mà chiến đấu nhá ,ngủ ngonnnnn.
+
+                    </p>
+                </div>
+
+                <div class="clickable-title toggle-trigger" data-target="sad-text">
+                    <p class="letter-title">khi em cảm thấy buồn</p>
+                </div>
+
+                <div id="sad-text" class="letter-body hidden">
+                    <p>
+                        Chị không biết em đọc cái này khi nào và điều gì làm em buồn nhưng
+                        nếu buồn thì cứ khóc đi, đừng cố mà giữ trong lòng nhé cũng không được
+                        vì điều đó mà dừng bước về phía trước nhé, Híu phiên bản đẹp trai nhất
+                        là phiên bản dui dẻ nhớ đó nheee.
+                    </p>
+                </div>
+
+                <div class="clickable-title toggle-trigger" data-target="fight-text">
+                    <p class="letter-title">khi chúng ta cãi nhau</p>
+                </div>
+
+                <div id="fight-text" class="letter-body hidden">
+                    <p>
+                        Không biết vì điều gì mà ta cãi nhau và có lẽ chị đã tổn thương
+                        em nhiều lắm, chị xin loi em nhiều nha, hy vọng lúc này em vẫn sẽ
+                        cho chi cơ hội để sửa sai, mong em đừng buông tay nhé..., hy vọng 2 đứa
+                        sẽ cùng nhau giải quyết vấn đề cùng nhau.
+                    </p>
+                </div>
+
+                <div class="clickable-title toggle-trigger" data-target="happy-text">
+                    <p class="letter-title">khi em thất vọng về chính mình</p>
+                </div>
+
+                <div id="happy-text" class="letter-body hidden">
+                    <p>
+                        Híu ơi, em giỏi lắm luôn í, em đừng chỉ nhìn vào những điều
+                        em không làm được, nhìn những gì em cố gắng làm chị cũng phải cố
+                        gắng theo, nên nhớ rằng đối với chị em là ngôi sao toả sáng bất kì
+                        nơi nào chị cũng có thể theo dõi nên đừng vì thế mà bỏ cuộc nha em.
+                    </p>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
